@@ -387,6 +387,45 @@ export type Database = {
         }
         Relationships: []
       }
+      news_items: {
+        Row: {
+          categories: string[]
+          feed_key: string
+          fetched_at: string
+          id: string
+          published_at: string
+          regions: string[]
+          snippet: string
+          source: string
+          title: string
+          url: string
+        }
+        Insert: {
+          categories?: string[]
+          feed_key: string
+          fetched_at?: string
+          id?: string
+          published_at: string
+          regions?: string[]
+          snippet?: string
+          source: string
+          title: string
+          url: string
+        }
+        Update: {
+          categories?: string[]
+          feed_key?: string
+          fetched_at?: string
+          id?: string
+          published_at?: string
+          regions?: string[]
+          snippet?: string
+          source?: string
+          title?: string
+          url?: string
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
           created_at: string
