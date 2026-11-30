@@ -12,3 +12,4 @@
 - RSS feed eligibility is centralized in news-feeds with documented reuse terms, enforced before display and corroboration; retained old headlines never widen the active source list.
 - Article corroboration refreshes stale eligible RSS on demand and normalizes evidence through news-corroboration; missing sample coverage is not negative credibility evidence and sources must match supplied headlines.
 - Trial duration is shared with subscription-policy and activation uses a conditional unused-trial update; concurrent requests cannot restart a one-time trial and existing expiry dates remain unchanged.
+- Account-setting trial fields and used-trial deletions are protected by a database trigger that only service-role actions bypass; direct client writes must not grant or reset premium access.

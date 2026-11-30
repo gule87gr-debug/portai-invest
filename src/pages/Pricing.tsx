@@ -11,9 +11,10 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { TrialActivation } from "@/components/TrialActivation";
+import { canSubscribeToPro } from "@/lib/subscriptionAccess";
 
 const Pricing = () => {
-  const { tier, loading, cancelAtPeriodEnd, refresh } = useSubscription();
+  const { tier, isTrialPro, loading, cancelAtPeriodEnd, refresh } = useSubscription();
   const navigate = useNavigate();
   const { t } = useLanguage();
   const [checkoutLoading, setCheckoutLoading] = useState<SubscriptionTier | null>(null);
@@ -200,7 +201,7 @@ const Pricing = () => {
               ))}
             </ul>
             <p className="mb-4 text-xs text-muted-foreground">{t("officialNewsReuse")}</p>
-            {!isPro && (
+            {canSubscribeToPro(isPro, isTrialPro) && (
               <>
                 <Button
                   onClick={() => beginUpgradeFlow("pro")}
@@ -215,7 +216,7 @@ const Pricing = () => {
                 </p>
               </>
             )}
-            {isPro && !cancelAtPeriodEnd && (
+            {isPro && !isTrialPro && !cancelAtPeriodEnd && (
               <Button disabled className="w-full rounded-xl border border-primary py-3 text-sm font-medium text-primary">
                 {t("yourCurrentPlan")}
               </Button>

@@ -144,7 +144,7 @@ const de: Record<string, string> = {
     ccPartially: "Teilweise bestätigt",
     ccContradicted: "Von anderen Medien widerlegt",
     ccUncorroborated: "Nicht bestätigt",
-    ccNoCoverage: "Keine weitere Berichterstattung gefunden",
+    ccNoCoverage: "Keine passenden RSS-Belege",
     stAccurate: "Korrekt",
     stUnsupported: "Unbelegt",
     stMisleading: "Irreführend",

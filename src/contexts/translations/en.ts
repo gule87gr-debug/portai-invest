@@ -159,7 +159,7 @@ const en: Record<string, string> = {
     ccPartially: "Partially corroborated",
     ccContradicted: "Contradicted by other outlets",
     ccUncorroborated: "Not corroborated",
-    ccNoCoverage: "No other coverage found",
+    ccNoCoverage: "No matching RSS evidence",
     stAccurate: "Accurate",
     stUnsupported: "Unsupported",
     stMisleading: "Misleading",

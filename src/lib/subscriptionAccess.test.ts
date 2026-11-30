@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { subscriptionAccess } from "./subscriptionAccess";
+import { subscriptionAccess, canSubscribeToPro } from "./subscriptionAccess";
 
 describe("permanent admin Pro presentation", () => {
+  it("allows subscribing during an active Pro trial", () => {
+    expect(canSubscribeToPro(true, true)).toBe(true);
+    expect(canSubscribeToPro(true, false)).toBe(false);
+    expect(canSubscribeToPro(false, false)).toBe(true);
+  });
   it("admin access stays Pro without billing or trial offers", () => {
     expect(subscriptionAccess("pro", "admin_override", false)).toEqual({ isAdmin: true, isPro: true, isPaying: false, isTrialPro: false, canStartTrial: false });
   });

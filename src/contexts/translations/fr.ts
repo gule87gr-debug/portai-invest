@@ -144,7 +144,7 @@ const fr: Record<string, string> = {
     ccPartially: "Partiellement corroboré",
     ccContradicted: "Contredit par d'autres médias",
     ccUncorroborated: "Non corroboré",
-    ccNoCoverage: "Aucune autre couverture trouvée",
+    ccNoCoverage: "Aucun élément RSS correspondant",
     stAccurate: "Exacte",
     stUnsupported: "Non étayée",
     stMisleading: "Trompeuse",
