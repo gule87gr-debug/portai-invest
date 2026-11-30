@@ -14,6 +14,19 @@ export function useTradingViewLocale(): string {
   }
 }
 
+/** Current app theme ("light" | "dark"), kept in sync with the <html> class. */
+export function useTradingViewTheme(): "light" | "dark" {
+  const read = () =>
+    typeof document !== "undefined" && document.documentElement.classList.contains("dark") ? "dark" : "light";
+  const [theme, setTheme] = useState<"light" | "dark">(read);
+  useEffect(() => {
+    const observer = new MutationObserver(() => setTheme(read()));
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+  return theme;
+}
+
 /** Page background from the design tokens, so opaque widgets blend in. */
 export function themeBackground(): string {
   if (typeof window === "undefined") return "rgba(0, 0, 0, 0)";

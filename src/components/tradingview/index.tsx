@@ -1,4 +1,4 @@
-import { TradingViewEmbed, themeBackground, useTradingViewLocale } from "./TradingViewEmbed";
+import { TradingViewEmbed, themeBackground, useTradingViewLocale, useTradingViewTheme } from "./TradingViewEmbed";
 
 export { TradingViewEmbed } from "./TradingViewEmbed";
 export { TradingViewAttribution } from "./TradingViewAttribution";
@@ -6,6 +6,7 @@ export { TradingViewAttribution } from "./TradingViewAttribution";
 /** Full interactive chart (candles, volume, timeframes) — replaces our custom chart. */
 export const TVAdvancedChart = ({ symbol, height = 520 }: { symbol: string; height?: number }) => {
   const locale = useTradingViewLocale();
+  const colorTheme = useTradingViewTheme();
   return (
     <TradingViewEmbed
       widget="advanced-chart"
@@ -16,7 +17,7 @@ export const TVAdvancedChart = ({ symbol, height = 520 }: { symbol: string; heig
         interval: "D",
         range: "12M",
         timezone: "Etc/UTC",
-        theme: "dark",
+        theme: colorTheme,
         style: "1",
         locale,
         backgroundColor: themeBackground(),
@@ -33,11 +34,12 @@ export const TVAdvancedChart = ({ symbol, height = 520 }: { symbol: string; heig
 /** Price, daily change and key stats header for one symbol. */
 export const TVSymbolInfo = ({ symbol }: { symbol: string }) => {
   const locale = useTradingViewLocale();
+  const colorTheme = useTradingViewTheme();
   return (
     <TradingViewEmbed
       widget="symbol-info"
       height={210}
-      config={{ symbol, width: "100%", locale, colorTheme: "dark", isTransparent: true }}
+      config={{ symbol, width: "100%", locale, colorTheme, isTransparent: true }}
     />
   );
 };
@@ -53,12 +55,13 @@ export const TVMarketOverview = ({
   height?: number;
 }) => {
   const locale = useTradingViewLocale();
+  const colorTheme = useTradingViewTheme();
   return (
     <TradingViewEmbed
       widget="market-overview"
       height={height}
       config={{
-        colorTheme: "dark",
+        colorTheme,
         dateRange: "1D",
         showChart: true,
         locale,
@@ -76,6 +79,7 @@ export const TVMarketOverview = ({
 /** TradingView technical-analysis gauge. */
 export const TVTechnicalAnalysis = ({ symbol }: { symbol: string }) => {
   const locale = useTradingViewLocale();
+  const colorTheme = useTradingViewTheme();
   return (
     <TradingViewEmbed
       widget="technical-analysis"
@@ -89,7 +93,7 @@ export const TVTechnicalAnalysis = ({ symbol }: { symbol: string }) => {
         showIntervalTabs: true,
         displayMode: "single",
         locale,
-        colorTheme: "dark",
+        colorTheme,
       }}
     />
   );
@@ -98,6 +102,7 @@ export const TVTechnicalAnalysis = ({ symbol }: { symbol: string }) => {
 /** Sector heatmap (S&P 500 by default). */
 export const TVStockHeatmap = ({ height = 550, dataSource = "SPX500" }: { height?: number; dataSource?: string }) => {
   const locale = useTradingViewLocale();
+  const colorTheme = useTradingViewTheme();
   return (
     <TradingViewEmbed
       widget="stock-heatmap"
@@ -110,7 +115,7 @@ export const TVStockHeatmap = ({ height = 550, dataSource = "SPX500" }: { height
         blockColor: "change",
         locale,
         symbolUrl: "",
-        colorTheme: "dark",
+        colorTheme,
         hasTopBar: true,
         isDataSetEnabled: true,
         isZoomEnabled: true,

@@ -570,3 +570,8 @@ html[data-reduced-motion="true"] *::after {
 .press-scale:active { transform: scale(0.97); }
 
 html[data-reduced-motion="true"] .shimmer::after { animation: none; }
+
+/* The PortAI mark is white-on-transparent; show it dark on the light theme. */
+.light img[src="/logo.png"] {
+  filter: invert(1);
+}
