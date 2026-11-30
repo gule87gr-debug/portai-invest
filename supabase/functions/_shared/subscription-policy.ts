@@ -1,5 +1,6 @@
 export type Tier = "free" | "pro";
 export type BillingInterval = "month" | "year";
+export const TRIAL_DAYS = 7;
 export const PRO_PRICES = { month: "price_1UThunPJefLcxc6CcXNc6Dfp", year: "price_1UThv9PJefLcxc6CZU9sVd1Y" } as const;
 export const PRO_AMOUNTS = { month: 999, year: 8900 } as const;
 export const PRICE_TO_TIER: Record<string, "pro"> = {

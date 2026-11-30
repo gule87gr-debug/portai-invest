@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { dailyRequirements, FREE_LIMITS, PRO_FAIR_USE, PRO_AMOUNTS, PRO_PRICES, PRICE_TO_TIER } from "../../supabase/functions/_shared/subscription-policy";
+import { dailyRequirements, FREE_LIMITS, PRO_FAIR_USE, PRO_AMOUNTS, PRO_PRICES, PRICE_TO_TIER, TRIAL_DAYS } from "../../supabase/functions/_shared/subscription-policy";
 describe("requested subscription rules", () => {
+  it("new Pro trials last seven days", () => { expect(TRIAL_DAYS).toBe(7); });
   it("Free permits three analyses per UTC day", () => { expect(FREE_LIMITS.article_analysis).toBe(3); });
   it("Free permits ten chat messages per UTC day", () => { expect(FREE_LIMITS.message).toBe(10); });
   it("Free permits three images per UTC day", () => { expect(FREE_LIMITS.image_analysis).toBe(3); });

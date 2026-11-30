@@ -1,4 +1,7 @@
 const en: Record<string, string> = {
+    officialNewsReuse: "Official releases are available free at their original sources, including the ECB website. Snippets are shortened excerpts; source links open the complete release.",
+    officialNewsSummary: "Official financial and regulatory releases, with excerpts and links to the original sources.",
+    adminPermanentPro: "Permanent Pro access through your administrator role. No paid subscription is required.",
     // Nav
     home: "Home", dashboard: "Dashboard", aiChat: "Sentry", quiz: "Quiz", forum: "Media Pulse", watchlists: "Watchlists", settings: "Settings", news: "News", articleAnalyzer: "Analyze", new: "NEW",
     // Landing
@@ -27,7 +30,7 @@ const en: Record<string, string> = {
     trustScore: "Trust Score", smartSummary: "Smart Summary", biasDetection: "Bias Detection",
     stockHeatmap: "S&P 500 Stock Heatmap",
     marketNewsFeed: "News Feed", autoRefresh: "Auto-refreshes",
-    newsDisclaimer: "News sourced from Google News. For informational purposes only — not financial advice.",
+    newsDisclaimer: "Official RSS releases. For informational purposes only — not financial advice.",
     crypto: "Crypto", etfs: "ETFs",
     trustScoreDesc: "AI rates source credibility, author expertise, and citation quality on a 1-10 scale",
     smartSummaryDesc: "Get a concise summary highlighting key claims, data points, and conclusions",
@@ -401,7 +404,7 @@ const en: Record<string, string> = {
     feat_unlimitedWatch: "Unlimited watchlists & stocks",
     feat_deepDive: "AI Deep Dive (Hidden Angles)",
     feat_unlimitedArticles: "Unlimited article analyses",
-    feat_priceAlerts: "AI price alerts",
+
     feat_priorityChat: "Priority AI chat (faster, better)",
     maybeLater: "Maybe Later",
     cancelSubTitle: "Cancel Subscription?",

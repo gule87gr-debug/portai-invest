@@ -10,7 +10,7 @@ import { useSubscription } from "@/hooks/useSubscription";
  */
 export const TrialEndedModal = () => {
   const navigate = useNavigate();
-  const { loading, trialUsed, trialActive, isPaying, trialEndsAt } = useSubscription();
+  const { loading, trialUsed, trialActive, isPro, trialEndsAt } = useSubscription();
   const [userId, setUserId] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
 
@@ -20,12 +20,12 @@ export const TrialEndedModal = () => {
 
   useEffect(() => {
     if (loading || !userId) return;
-    if (!trialUsed || trialActive || isPaying) return;
+    if (!trialUsed || trialActive || isPro) { setOpen(false); return; }
     const key = `portai-trial-ended-prompt-${userId}`;
     if (sessionStorage.getItem(key) === "1") return;
     sessionStorage.setItem(key, "1");
     setOpen(true);
-  }, [loading, userId, trialUsed, trialActive, isPaying]);
+  }, [loading, userId, trialUsed, trialActive, isPro]);
 
   if (!open) return null;
 
@@ -55,14 +55,14 @@ export const TrialEndedModal = () => {
         <h2 id="trial-ended-title" className="text-xl font-bold mb-1">Your free trial has ended</h2>
         <p className="text-sm text-muted-foreground mb-4">
           {endedOn
-            ? `Your 14-day Pro trial ended on ${endedOn}. Subscribe to keep your Pro benefits.`
-            : "Your 14-day Pro trial has ended. Subscribe to keep your Pro benefits."}
+            ? `Your Pro trial ended on ${endedOn}. Subscribe to keep your Pro benefits.`
+            : "Your Pro trial has ended. Subscribe to keep your Pro benefits."}
         </p>
 
         <ul className="mb-5 space-y-1.5 text-sm">
           {[
             "Unlimited article analyses",
-            "Pro-only fact-check & deep dives",
+            "Pro deep dives",
             "Unlimited AI chat on all models",
           ].map((f) => (
             <li key={f} className="flex items-center gap-2">

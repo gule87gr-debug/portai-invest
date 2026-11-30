@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.57.2";
 import { NEWS_FEEDS, NEWS_USER_AGENT, SNIPPET_MAX, type NewsFeed } from "../_shared/news-feeds.ts";
+import { NEWS_REFRESH_MS } from "../_shared/news-corroboration.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -17,7 +18,7 @@ interface StoredItem {
   regions: string[];
 }
 
-const REFRESH_MS = 10 * 60 * 1000;
+const REFRESH_MS = NEWS_REFRESH_MS;
 const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 const MAX_SEARCH_LEN = 200;
 
@@ -151,8 +152,8 @@ async function refresh(db: SupabaseClient | null) {
 async function refreshIfStale(db: SupabaseClient | null) {
   if (Date.now() - lastRefresh < REFRESH_MS) return;
   if (db) {
-    const { data } = await db.from("news_items").select("fetched_at").order("fetched_at", { ascending: false }).limit(1).maybeSingle();
-    if (data?.fetched_at && Date.now() - Date.parse(data.fetched_at) < REFRESH_MS && memoryItems.length) {
+    const { data } = await db.from("news_items").select("fetched_at").in("feed_key", NEWS_FEEDS.map((f) => f.key)).order("fetched_at", { ascending: false }).limit(1).maybeSingle();
+    if (data?.fetched_at && Date.now() - Date.parse(data.fetched_at) < REFRESH_MS) {
       lastRefresh = Date.parse(data.fetched_at);
       return;
     }
@@ -207,6 +208,7 @@ Deno.serve(async (req) => {
     if (db) {
       let q = db.from("news_items")
         .select("url,title,source,snippet,published_at,feed_key,categories,regions")
+        .in("feed_key", NEWS_FEEDS.map((f) => f.key))
         .gte("published_at", new Date(Date.now() - RETENTION_MS).toISOString())
         .order("published_at", { ascending: false })
         .limit(ticker || search ? 1500 : 300);

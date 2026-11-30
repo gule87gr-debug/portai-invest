@@ -31,7 +31,12 @@ export function useTradingViewTheme(): "light" | "dark" {
 export function themeBackground(): string {
   if (typeof window === "undefined") return "rgba(0, 0, 0, 0)";
   const v = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
-  return v ? `hsl(${v.split(/\s+/).join(", ")})` : "rgba(0, 0, 0, 0)";
+  // TradingView's parser accepts hex/rgb, but not our CSS HSL token notation.
+  // Let the browser resolve the semantic token rather than hardcoding a palette.
+  const context = document.createElement("canvas").getContext("2d");
+  if (!v || !context) return "rgba(0, 0, 0, 0)";
+  context.fillStyle = `hsl(${v.split(/\s+/).join(", ")})`;
+  return context.fillStyle;
 }
 
 interface EmbedProps {

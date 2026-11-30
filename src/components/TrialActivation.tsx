@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/hooks/useSubscription";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { TRIAL_DAYS } from "../../supabase/functions/_shared/subscription-policy";
 
 type Variant = "card" | "compact" | "badge";
 
@@ -27,7 +28,9 @@ const PRO_TOUR_FEATURES = [
 
 export const TrialActivation = ({ variant = "card", className }: Props) => {
   const {
-    isPaying,
+    isPro,
+    isTrialPro,
+    loading,
     trialActive,
     trialUsed,
     trialDaysLeft,
@@ -42,14 +45,14 @@ export const TrialActivation = ({ variant = "card", className }: Props) => {
 
   // Show tour once after activation
   useEffect(() => {
-    if (trialActive && !proTourCompleted) {
+    if (isTrialPro && !proTourCompleted) {
       setTourOpen(true);
     }
-  }, [trialActive, proTourCompleted]);
+  }, [isTrialPro, proTourCompleted]);
 
-  // Only ever show for true Free-tier users (never for paying Plus/Pro).
+  // Never offer trials to users who already have permanent Pro access.
   // Trial badge is still shown while trial is active.
-  if (isPaying) return null;
+  if (loading || (isPro && !isTrialPro)) return null;
   if (trialUsed && !trialActive) return null;
 
   const handleActivate = async () => {
@@ -61,7 +64,7 @@ export const TrialActivation = ({ variant = "card", className }: Props) => {
       return;
     }
     setOpen(false);
-    toast.success("Pro-Access Enabled — enjoy 14 days of unlimited analysis", {
+    toast.success(`Pro-Access Enabled — enjoy ${TRIAL_DAYS} days of unlimited analysis`, {
       icon: <Crown className="h-4 w-4" />,
     });
   };
@@ -123,7 +126,7 @@ export const TrialActivation = ({ variant = "card", className }: Props) => {
           className,
         )}
       >
-        <Sparkles className="h-3.5 w-3.5" /> Start 14-Day Free Trial
+        <Sparkles className="h-3.5 w-3.5" /> Start {TRIAL_DAYS}-Day Free Trial
       </button>
     ) : (
       <div
@@ -139,7 +142,7 @@ export const TrialActivation = ({ variant = "card", className }: Props) => {
             </div>
             <div className="min-w-0">
               <p className="text-base font-bold text-foreground">
-                Try Pro free for 14 days
+                Try Pro free for {TRIAL_DAYS} days
               </p>
               <p className="mt-0.5 text-xs sm:text-sm leading-relaxed text-muted-foreground">
                 Unlimited bias analysis and Pro deep dives. No card required.
@@ -150,7 +153,7 @@ export const TrialActivation = ({ variant = "card", className }: Props) => {
             onClick={() => setOpen(true)}
             className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-colors active:scale-[0.97]"
           >
-            <Sparkles className="h-4 w-4" /> Start 14-Day Free Trial
+            <Sparkles className="h-4 w-4" /> Start {TRIAL_DAYS}-Day Free Trial
           </button>
         </div>
       </div>
@@ -167,7 +170,7 @@ export const TrialActivation = ({ variant = "card", className }: Props) => {
               Unlock Pro Institutional Features
             </DialogTitle>
             <DialogDescription>
-              Get 14 days of unlimited analysis and deep-dive bias reporting. No payment required until the trial ends.
+              Get {TRIAL_DAYS} days of unlimited analysis and deep-dive bias reporting. No payment required until the trial ends.
             </DialogDescription>
           </DialogHeader>
           <ul className="space-y-2 py-2 text-sm">

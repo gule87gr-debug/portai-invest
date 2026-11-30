@@ -1,5 +1,15 @@
 # Roadmap
 
+## Previous-request completion audit
+- [ ] Verify admin access, pricing, light theme, news, translations, and OAuth against the running app and backend.
+- [ ] Complete missing price-alert navigation cleanup.
+- [ ] Fix any confirmed news freshness / corroboration gaps and run relevant tests.
+- [ ] Run regression tests and record verified results and external blockers.
+- [ ] Report hosted signup confirmation settings without changing them.
+- [ ] Remove unverified commercial RSS sources from future feed display and corroboration; preserve stored records until normal retention cleanup.
+- [x] Chart cookie loading: user confirmed keeping current loading behavior.
+- [ ] Close direct trial-status editing/reset bypass and verify the one-time seven-day trial with a temporary test account.
+
 ## Data sourcing brief (current)
 - [x] Part 1: Remove Yahoo Finance (fetch-quotes, fetch-history, callers, quote caches); server fetches no prices.
 - [x] Part 2: TradingView official widgets only (wrappers, symbol mapping, stock page, watchlists, attribution).

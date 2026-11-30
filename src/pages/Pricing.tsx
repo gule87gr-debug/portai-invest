@@ -199,6 +199,7 @@ const Pricing = () => {
                 </li>
               ))}
             </ul>
+            <p className="mb-4 text-xs text-muted-foreground">{t("officialNewsReuse")}</p>
             {!isPro && (
               <>
                 <Button

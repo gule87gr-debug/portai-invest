@@ -152,7 +152,7 @@ var mcp_default = defineMcp({
   name: "portai",
   title: "PortAI",
   version: "0.1.0",
-  instructions: "Tools for PortAI, an AI investing assistant. Manage the signed-in user's watchlists and price alerts. All actions act as the connected PortAI user and respect their tier and RLS.",
+  instructions: "Tools for PortAI, an AI investing assistant. Manage the signed-in user's watchlists. Price alert tools return the temporary-unavailability notice and never modify saved alerts. All actions act as the connected PortAI user and respect their tier and RLS.",
   auth: auth.oauth.issuer({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated"

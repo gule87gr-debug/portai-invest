@@ -18,7 +18,7 @@ const SettingsPage = () => {
   const { profile, setShowTutorial } = useApp();
   const navigate = useNavigate();
   usePageTitle("Settings | PortAI");
-  const { tier, isPaid, isPaying, isTrialPro, isPro, trialDaysLeft, trialEndsAt, subscriptionEnd, cancelAtPeriodEnd, subscriptionId, subscriptionStatus, billingPrice, scheduledTier, scheduledStart, scheduledChangesCount, loading: subLoading, refresh } = useSubscription();
+  const { tier, isPaid, isPaying, isAdmin, isTrialPro, isPro, trialDaysLeft, trialEndsAt, subscriptionEnd, cancelAtPeriodEnd, subscriptionId, subscriptionStatus, billingPrice, scheduledTier, scheduledStart, scheduledChangesCount, loading: subLoading, refresh } = useSubscription();
 
   let language: Language, setLanguage: (l: Language) => void, t: (key: string) => string, langNames: Record<Language, string>;
   try {
@@ -99,7 +99,7 @@ const SettingsPage = () => {
       return;
     }
     setCancelLoading(true);
-    const consentText = `I confirm I want to cancel my $Pro subscription. I understand my access continues until ${formattedEnd ?? "the end of the current billing period"} and that the current period is not refunded.`;
+    const consentText = `I confirm I want to cancel my Pro subscription. I understand my access continues until ${formattedEnd ?? "the end of the current billing period"} and that the current period is not refunded.`;
     try {
       const { error } = await supabase.functions.invoke("cancel-subscription", {
         body: {
@@ -194,6 +194,11 @@ const SettingsPage = () => {
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" /> {t("loadingSubscription")}
             </div>
+          ) : isAdmin ? (
+            <div className="flex items-center gap-2 text-sm text-foreground">
+              <ShieldCheck className="h-5 w-5 text-primary" />
+              <p>{t("adminPermanentPro")}</p>
+            </div>
           ) : isPaying ? (
             <div className="space-y-4">
               <div className="flex items-center gap-2">
@@ -253,7 +258,7 @@ const SettingsPage = () => {
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    You're on the free 7-day Pro trial{trialEndsAt ? ` until ${new Date(trialEndsAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}` : ""}. No card on file — subscribe any time to keep Pro access.
+                    You're on the free Pro trial{trialEndsAt ? ` until ${new Date(trialEndsAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}` : ""}. No card on file — subscribe any time to keep Pro access.
                   </p>
                 </div>
               ) : (

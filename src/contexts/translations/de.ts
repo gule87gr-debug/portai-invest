@@ -1,4 +1,7 @@
 const de: Record<string, string> = {
+    officialNewsReuse: "Offizielle Mitteilungen sind bei den Originalquellen kostenlos verfügbar, einschließlich der EZB-Website. Die Auszüge sind gekürzt; Links öffnen die vollständige Mitteilung.",
+    officialNewsSummary: "Offizielle Finanz- und Regulierungsmitteilungen mit Auszügen und Links zu den Originalquellen.",
+    adminPermanentPro: "Dauerhafter Pro-Zugang durch deine Administratorrolle. Kein kostenpflichtiges Abonnement erforderlich.",
     home: "Startseite", dashboard: "Dashboard", aiChat: "Sentry", quiz: "Quiz", forum: "Medien-Puls", watchlists: "Beobachtungslisten", settings: "Einstellungen", news: "News", articleAnalyzer: "Analysieren", new: "NEU",
     // Landing
     landingBanner: "Pro: €9.99/mo or €89/yr · Save 26% yearly",
@@ -25,7 +28,7 @@ const de: Record<string, string> = {
     trustScore: "Vertrauenswert", smartSummary: "Intelligente Zusammenfassung", biasDetection: "Bias-Erkennung",
     stockHeatmap: "S&P 500 Heatmap",
     marketNewsFeed: "Nachrichten", autoRefresh: "Automatische Aktualisierung",
-    newsDisclaimer: "Nachrichten von Google News. Nur zu Informationszwecken — keine Finanzberatung.",
+    newsDisclaimer: "Offizielle RSS-Mitteilungen. Nur zur Information; keine Finanzberatung.",
     crypto: "Krypto", etfs: "ETFs",
     trustScoreDesc: "Die KI bewertet Quellglaubwürdigkeit, Autorenexpertise und Zitierqualität auf einer Skala von 1-10",
     smartSummaryDesc: "Erhalten Sie eine prägnante Zusammenfassung mit wichtigen Aussagen, Daten und Schlussfolgerungen",
@@ -372,7 +375,7 @@ const de: Record<string, string> = {
     feat_unlimitedWatch: "Unbegrenzte Watchlists & Aktien",
     feat_deepDive: "KI Deep Dive (versteckte Aspekte)",
     feat_unlimitedArticles: "Unbegrenzte Artikelanalysen",
-    feat_priceAlerts: "KI-Preisalarme",
+
     feat_priorityChat: "Priorisierter KI-Chat (schneller, besser)",
     maybeLater: "Vielleicht später",
     cancelSubTitle: "Abo kündigen?",

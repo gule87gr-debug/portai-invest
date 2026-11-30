@@ -6,6 +6,7 @@ import { getAsset } from "@/lib/stockDatabase";
 import { NewsListSkeleton } from "@/components/Skeletons";
 import { EmptyState } from "@/components/EmptyState";
 import { Newspaper } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface NewsItem {
   title: string;
@@ -16,7 +17,7 @@ interface NewsItem {
 }
 
 const NEWS_TTL_MS = 5 * 60 * 1000;
-const cacheKey = (t: string) => `portai-stock-news-v2-${t.toUpperCase()}`;
+const cacheKey = (t: string) => `portai-stock-news-v3-${t.toUpperCase()}`;
 
 const readCached = (t: string): NewsItem[] | null => {
   try {
@@ -29,6 +30,7 @@ const readCached = (t: string): NewsItem[] | null => {
 };
 
 export const StockNews = ({ ticker, height = 400 }: { ticker: string; height?: number }) => {
+  const { t } = useLanguage();
   const [news, setNews] = useState<NewsItem[]>(() => readCached(ticker) ?? []);
   const [loading, setLoading] = useState(() => readCached(ticker) === null);
 
@@ -97,6 +99,7 @@ export const StockNews = ({ ticker, height = 400 }: { ticker: string; height?: n
 
   return (
     <div className="divide-y divide-border overflow-y-auto scrollbar-thin" style={{ maxHeight: height }}>
+      <p className="p-3 text-xs text-muted-foreground">{t("officialNewsReuse")}</p>
       {news.map((item, i) => (
         <a
           key={i}

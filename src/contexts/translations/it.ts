@@ -1,4 +1,7 @@
 const it: Record<string, string> = {
+    officialNewsReuse: "I comunicati ufficiali sono disponibili gratuitamente alle fonti originali, incluso il sito della BCE. Gli estratti sono abbreviati; i link aprono il comunicato completo.",
+    officialNewsSummary: "Comunicati finanziari e normativi ufficiali, con estratti e link alle fonti originali.",
+    adminPermanentPro: "Accesso Pro permanente tramite il ruolo di amministratore. Non serve un abbonamento a pagamento.",
     home: "Home", dashboard: "Dashboard", aiChat: "Sentry", quiz: "Quiz", forum: "Polso Media", watchlists: "Liste", settings: "Impostazioni", news: "Notizie", articleAnalyzer: "Analizza", new: "NUOVO",
     // Landing
     landingBanner: "Pro: €9.99/mo or €89/yr · Save 26% yearly",
@@ -25,7 +28,7 @@ const it: Record<string, string> = {
     trustScore: "Punteggio di Fiducia", smartSummary: "Riepilogo Intelligente", biasDetection: "Rilevamento Bias",
     stockHeatmap: "Mappa Termica S&P 500",
     marketNewsFeed: "Notizie", autoRefresh: "Aggiornamento automatico",
-    newsDisclaimer: "Notizie da Google News. Solo a scopo informativo — non è consulenza finanziaria.",
+    newsDisclaimer: "Comunicati RSS ufficiali. Solo a scopo informativo; non è consulenza finanziaria.",
     crypto: "Cripto", etfs: "ETF",
     trustScoreDesc: "L'IA valuta credibilità della fonte, esperienza dell'autore e qualità delle citazioni su una scala da 1 a 10",
     smartSummaryDesc: "Ottieni un riepilogo conciso con affermazioni chiave, dati e conclusioni",
@@ -372,7 +375,7 @@ const it: Record<string, string> = {
     feat_unlimitedWatch: "Liste e azioni illimitate",
     feat_deepDive: "Deep Dive IA (angoli nascosti)",
     feat_unlimitedArticles: "Analisi di articoli illimitate",
-    feat_priceAlerts: "Avvisi prezzo IA",
+
     feat_priorityChat: "Chat IA prioritaria (più veloce, migliore)",
     maybeLater: "Più tardi",
     cancelSubTitle: "Annullare l'abbonamento?",

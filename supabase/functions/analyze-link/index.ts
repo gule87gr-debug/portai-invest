@@ -8,6 +8,7 @@ import {
   ANALYZER_USER_AGENT, checkPublisherPermissions, looksPaywalled, permissionMessage, tdmReservedByResponse,
 } from "../_shared/publisher-permissions.ts";
 import { NEWS_FEEDS } from "../_shared/news-feeds.ts";
+import { CORROBORATION_HOURS, coverageContext, newsNeedsRefresh, normalizeCrossCheck } from "../_shared/news-corroboration.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -283,7 +284,7 @@ function decodeEntities(s: string): string {
 
 /** Stable cache key so re-analysing the same URL returns the same result. */
 async function analysisCacheKey(url: string, lang: string): Promise<string> {
-  const data = new TextEncoder().encode(`v2::${url}::${lang}`);
+  const data = new TextEncoder().encode(`v3::${url}::${lang}`);
   const digest = await crypto.subtle.digest("SHA-256", data);
   return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -591,10 +592,18 @@ const FEED_SITE = new Map(NEWS_FEEDS.map((f) => [f.key, f.site]));
 async function fetchCrossSources(admin: any, query: string, excludeHost: string): Promise<CrossSource[]> {
   if (!query || query.length < 8) return [];
   try {
-    const since = new Date(Date.now() - 72 * 3600_000).toISOString();
+    // Refresh on demand even when nobody has opened News. No polling job needed.
+    const { data: latest } = await admin.from("news_items").select("fetched_at")
+      .in("feed_key", NEWS_FEEDS.map((f) => f.key)).order("fetched_at", { ascending: false }).limit(1).maybeSingle();
+    if (newsNeedsRefresh(latest?.fetched_at)) {
+      const { error: refreshError } = await admin.functions.invoke("fetch-news", { body: {} });
+      if (refreshError) console.warn("RSS refresh unavailable; corroboration remains limited");
+    }
+    const since = new Date(Date.now() - CORROBORATION_HOURS * 3600_000).toISOString();
     const { data, error } = await admin
       .from("news_items")
       .select("title, source, snippet, published_at, feed_key")
+      .in("feed_key", NEWS_FEEDS.map((f) => f.key))
       .gte("published_at", since)
       .order("published_at", { ascending: false })
       .limit(3000);
@@ -715,9 +724,7 @@ serve(async (req) => {
     let articleHost = "";
     try { articleHost = normalizeHost(new URL(url).hostname); } catch { /* noop */ }
     const crossSources = await fetchCrossSources(supabaseAdmin, deriveQuery(url, (pre as { metaTitle?: string }).metaTitle), articleHost);
-    const crossSourceBlock = crossSources.length
-      ? crossSources.map((c, i) => `${i + 1}. [${c.source || "Unknown outlet"}] ${c.title}${c.date ? ` (${c.date})` : ""}`).join("\n")
-      : "None of the publisher RSS headlines stored in the last 72 hours matches this story.";
+    const crossSourceBlock = coverageContext(crossSources);
 
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
@@ -794,7 +801,7 @@ CRITICAL — misinformation requirement:
 You are not only a bias detector, you are a misinformation detector. Evaluate the FACTUAL accuracy of the article's central claims, not just its tone. Populate "factualIssues" with 2-4 of the article's most consequential checkable claims and judge each one. Flag fabricated statistics, misattributed quotes, stale data presented as current, causal claims unsupported by the cited data, and pump-and-dump or scam patterns. Set "misinformationRisk" accordingly: "high" when central claims are false or fabricated, "medium" when key claims are unsupported/misleading, "low" when claims are verifiable and consistent with the record.
 
 CRITICAL — cross-source verification requirement:
-Below you are given independent coverage of the same story from other outlets, taken from headlines PortAI stored from publishers' own RSS feeds in the last 72 hours. You MUST use it. Compare the article's claims, numbers, and framing against that coverage and fill in "crossCheck". If several credible outlets report the same facts, say so and let it raise the trust score. If the numbers or conclusions diverge, or if NO other outlet is reporting this story at all, treat that as a serious credibility signal and lower the score. List up to 4 of the supplied outlets in "crossCheck.sources" with their agreement level — only use outlets from the supplied list, never invent sources or URLs.
+Below you are given a LIMITED SAMPLE of matching headlines from the official RSS feeds PortAI stores from the last 72 hours. This is not exhaustive reporting, and headline/snippet matches cannot independently verify detailed numbers or full-article claims. Compare only facts explicitly present in the supplied evidence and fill in "crossCheck". If sources explicitly agree or contradict a claim, explain the evidence. Missing matches, an empty sample or unavailable feeds must NEVER lower credibility or be treated as evidence of misinformation or proof that no other outlet covers the story. For an empty sample use "no_coverage" and explain that verification is limited. List up to 4 supplied sources, copying their source names and titles exactly; never invent outlets, facts, URLs or agreements.
 
 CRITICAL — "reasoning" requirement:
 The "reasoning" array MUST contain 4-6 entries that transparently explain "why we're saying this". Each entry must cite CONCRETE evidence — a specific phrase, adjective, source citation, statistic, headline pattern, structural choice, or a named outlet from the cross-source list. At least ONE entry MUST use category "Accuracy" (factual correctness of a claim) and at least ONE MUST use category "Cross-check" (what other outlets do or do not confirm, naming them). Cover a mix of the remaining categories so the user understands what triggered the trust score, the biases list, and the red flag. This section is what makes the analysis auditable.
@@ -926,25 +933,7 @@ ${crossSourceBlock}`,
       explanation: String(f?.explanation ?? "").slice(0, 500),
     })).filter((f: { claim: string }) => f.claim);
 
-    const cc = (analysis.crossCheck && typeof analysis.crossCheck === "object") ? analysis.crossCheck : {};
-    const VERDICTS = ["corroborated", "partially_corroborated", "contradicted", "uncorroborated", "no_coverage"];
-    analysis.crossCheck = {
-      verdict: VERDICTS.includes(String(cc.verdict ?? "").toLowerCase())
-        ? String(cc.verdict).toLowerCase()
-        : (crossSources.length ? "uncorroborated" : "no_coverage"),
-      summary: String(cc.summary ?? (crossSources.length
-        ? "Independent coverage was retrieved but could not be compared automatically."
-        : "No other outlet appears to be reporting this story, which limits verification.")).slice(0, 600),
-      sources: (Array.isArray(cc.sources) ? cc.sources : crossSources.slice(0, 4).map((c) => ({ source: c.source, title: c.title, agreement: "agrees" })))
-        .slice(0, 4)
-        .map((s: Record<string, unknown>) => ({
-          source: String(s?.source ?? "").slice(0, 60),
-          title: String(s?.title ?? "").slice(0, 200),
-          agreement: ["agrees", "differs", "contradicts"].includes(String(s?.agreement ?? "").toLowerCase())
-            ? String(s.agreement).toLowerCase() : "agrees",
-        }))
-        .filter((s: { source: string; title: string }) => s.source || s.title),
-    };
+    analysis.crossCheck = normalizeCrossCheck(analysis.crossCheck, crossSources, langCode || "en");
 
     // Guarantee the "why we're saying this" section always covers accuracy and
     // cross-source verification, even when the model omits those categories.

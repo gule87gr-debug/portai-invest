@@ -1,4 +1,7 @@
 const fr: Record<string, string> = {
+    officialNewsReuse: "Les communiqués officiels sont disponibles gratuitement à la source, notamment sur le site de la BCE. Les extraits sont abrégés ; les liens ouvrent le communiqué complet.",
+    officialNewsSummary: "Communiqués financiers et réglementaires officiels, avec extraits et liens vers les sources originales.",
+    adminPermanentPro: "Accès Pro permanent grâce à votre rôle administrateur. Aucun abonnement payant requis.",
     home: "Accueil", dashboard: "Tableau de bord", aiChat: "Sentry", quiz: "Quiz", forum: "Pulse Média", watchlists: "Listes", settings: "Paramètres", news: "Actualités", articleAnalyzer: "Analyser", new: "NOUVEAU",
     // Landing
     landingBanner: "Pro: €9.99/mo or €89/yr · Save 26% yearly",
@@ -25,7 +28,7 @@ const fr: Record<string, string> = {
     trustScore: "Score de Confiance", smartSummary: "Résumé Intelligent", biasDetection: "Détection de Biais",
     stockHeatmap: "Carte Thermique S&P 500",
     marketNewsFeed: "Fil d'Actualités", autoRefresh: "Mise à jour automatique",
-    newsDisclaimer: "Actualités de Google News. À titre informatif uniquement — pas de conseil financier.",
+    newsDisclaimer: "Communiqués RSS officiels. À titre informatif uniquement ; pas un conseil financier.",
     crypto: "Crypto", etfs: "ETFs",
     trustScoreDesc: "L'IA évalue la crédibilité de la source, l'expertise de l'auteur et la qualité des citations sur une échelle de 1-10",
     smartSummaryDesc: "Obtenez un résumé concis mettant en évidence les affirmations clés, les données et les conclusions",
@@ -372,7 +375,7 @@ const fr: Record<string, string> = {
     feat_unlimitedWatch: "Listes et actions illimitées",
     feat_deepDive: "Deep Dive IA (angles cachés)",
     feat_unlimitedArticles: "Analyses d'articles illimitées",
-    feat_priceAlerts: "Alertes de prix IA",
+
     feat_priorityChat: "Chat IA prioritaire (plus rapide, meilleur)",
     maybeLater: "Plus tard",
     cancelSubTitle: "Annuler l'abonnement ?",

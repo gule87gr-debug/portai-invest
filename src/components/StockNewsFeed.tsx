@@ -37,7 +37,7 @@ interface NewsItem {
   snippet?: string;
 }
 
-const NEWS_CACHE_KEY = "portai_news_cache_v2";
+const NEWS_CACHE_KEY = "portai_news_cache_v3";
 const NEWS_CACHE_TTL_MS = 5 * 60 * 1000;
 
 type NewsCacheEntry = { ts: number; items: NewsItem[] };
@@ -192,6 +192,7 @@ export const StockNewsFeed = () => {
 
   return (
     <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+      <p className="mb-4 text-xs text-muted-foreground">{t("officialNewsReuse")}</p>
       <div className="flex items-center gap-2 mb-4">
         <Newspaper className="h-5 w-5 text-primary" />
         <h2 className="text-lg font-semibold">{t("marketNewsFeed")}</h2>

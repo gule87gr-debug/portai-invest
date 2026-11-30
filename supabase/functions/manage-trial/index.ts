@@ -1,12 +1,11 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { TRIAL_DAYS } from "../_shared/subscription-policy.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
-
-const TRIAL_DAYS = 14;
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -55,7 +54,7 @@ serve(async (req) => {
       const start = new Date();
       const end = new Date(start.getTime() + TRIAL_DAYS * 24 * 60 * 60 * 1000);
 
-      const { error: upErr } = await supabase
+      const { data: activated, error: upErr } = await supabase
         .from("user_settings")
         .update({
           pro_trial_active: true,
@@ -63,8 +62,12 @@ serve(async (req) => {
           trial_start_date: start.toISOString(),
           trial_end_date: end.toISOString(),
         })
-        .eq("user_id", user.id);
+        .eq("user_id", user.id)
+        .eq("trial_used", false)
+        .select("id")
+        .maybeSingle();
       if (upErr) throw upErr;
+      if (!activated) return json({ ok: false, alreadyUsed: true, trialUsed: true }, 200);
 
       await supabase.from("trial_audit_log").insert({
         user_id: user.id,
@@ -85,6 +88,7 @@ serve(async (req) => {
 
     // expire
     const end = existing?.trial_end_date ?? null;
+    if (!end || Date.parse(end) > Date.now()) return json({ ok: false, error: "Trial has not ended" }, 200);
     const { error: upErr } = await supabase
       .from("user_settings")
       .update({ pro_trial_active: false })

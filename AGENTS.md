@@ -8,3 +8,7 @@
 - News comes only from publishers' own RSS feeds listed in supabase/functions/_shared/news-feeds.ts, storing headline/source/date/link/≤150-char snippet; no aggregators, bodies or images, to respect publisher rights.
 - Article analysis checks robots.txt, TDM reservations and paywalls (shared publisher-permissions module) before fetching, never bypasses them, keeps article text in memory only, and corroborates against stored RSS headlines; this keeps analysis permission-based.
 - Localized legal disclosures added after the reviewed legal documents (data sources) live in their own module per topic with every supported language; this avoids touching the fallback documents.
+- Frontend subscription presentation derives permanent access, billing, and trial flags through subscriptionAccess from server responses; admins must never be shown Free or trial upgrade offers.
+- RSS feed eligibility is centralized in news-feeds with documented reuse terms, enforced before display and corroboration; retained old headlines never widen the active source list.
+- Article corroboration refreshes stale eligible RSS on demand and normalizes evidence through news-corroboration; missing sample coverage is not negative credibility evidence and sources must match supplied headlines.
+- Trial duration is shared with subscription-policy and activation uses a conditional unused-trial update; concurrent requests cannot restart a one-time trial and existing expiry dates remain unchanged.

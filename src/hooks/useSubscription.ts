@@ -1,16 +1,18 @@
 import { useCallback, useEffect, useSyncExternalStore, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ACTIVE_ALERT_LIMITS } from "@/lib/priceAlertLimits";
+import { subscriptionAccess } from "@/lib/subscriptionAccess";
 
 export type SubscriptionTier = "free" | "pro";
 
 type SubscriptionState = {
   tier: SubscriptionTier;
   isPro: boolean;
+  isAdmin: boolean;
   isPaid: boolean;
   /** True only when the user is actually paying (Stripe-backed sub), not via trial. */
   isPaying: boolean;
-  /** True when current Pro access comes from the 14-day trial (not a paid sub). */
+  /** True when current Pro access comes from the free trial (not a paid sub). */
   isTrialPro: boolean;
   hasUnlimitedChat: boolean;
   hasUnlimitedWatchlists: boolean;
@@ -325,19 +327,21 @@ export const useSubscription = (): SubscriptionState => {
     ? Math.max(0, Math.ceil((new Date(s.trialEndsAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
     : null;
 
-  const isPro = effectiveTier === "pro";
+  const access = subscriptionAccess(s.paidTier, s.subscriptionId, s.trialActive);
+  const { isPro } = access;
   const isPaid = isPro;
 
   return {
     tier: effectiveTier,
     isPro,
+    isAdmin: access.isAdmin,
     isPaid,
-    isPaying: s.paidTier !== "free" && s.subscriptionId !== "admin_override",
-    isTrialPro: s.trialActive && s.paidTier === "free",
+    isPaying: access.isPaying,
+    isTrialPro: access.isTrialPro,
     hasUnlimitedChat: isPaid,
     hasUnlimitedWatchlists: isPaid,
     hasFullQuiz: isPaid,
-    hasPriceAlerts: isPaid,
+    hasPriceAlerts: false,
     activeAlertLimit: ACTIVE_ALERT_LIMITS[effectiveTier],
     loading: s.loading,
     subscriptionEnd: s.subscriptionEnd,

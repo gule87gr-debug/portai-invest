@@ -13,14 +13,14 @@ const NEW_USER_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 
 export const FirstVisitPaywall = () => {
   const { currentUserId } = useApp();
-  const { isPaying, trialActive } = useSubscription();
+  const { isPro, loading } = useSubscription();
   const { t } = useLanguage();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (!currentUserId) return;
-    if (isPaying || trialActive) return;
+    if (loading || isPro) { setOpen(false); return; }
 
     let cancelled = false;
     (async () => {
@@ -49,7 +49,7 @@ export const FirstVisitPaywall = () => {
     })();
 
     return () => { cancelled = true; };
-  }, [currentUserId, isPaying, trialActive]);
+  }, [currentUserId, isPro, loading]);
 
   const dismiss = (markSeen = true) => {
     if (markSeen && currentUserId) {
