@@ -13,3 +13,4 @@
 - Article corroboration refreshes stale eligible RSS on demand and normalizes evidence through news-corroboration; missing sample coverage is not negative credibility evidence and sources must match supplied headlines.
 - Trial duration is shared with subscription-policy and activation uses a conditional unused-trial update; concurrent requests cannot restart a one-time trial and existing expiry dates remain unchanged.
 - Account-setting trial fields and used-trial deletions are protected by a database trigger that only service-role actions bypass; direct client writes must not grant or reset premium access.
+- Public analyzed-article reads use a column grant that excludes submitted_by; only server functions see who submitted an analysis, protecting user privacy.

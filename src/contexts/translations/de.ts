@@ -22,7 +22,7 @@ const de: Record<string, string> = {
     techStackLabel: "Vertrauenswürdige Infrastruktur",
     supportingFeatures: "Ergänzende Funktionen",
     supportingFeaturesSub: "Über den Analysator hinaus — alles Weitere kostenlos.",
-    marketIntelligence: "Marktintelligenz", aiCuratedAnalysis: "KI-kuratierte Analyse mit Vertrauenswerten und Live-Marktdaten",
+    marketIntelligence: "Marktintelligenz", aiCuratedAnalysis: "KI-Artikelanalyse mit Vertrauenswerten",
     analyzeLink: "Link analysieren", analyze: "Analysieren", analyzing: "Analyse läuft...",
     pasteUrl: "Fügen Sie eine URL eines Finanzartikels ein. Die KI liefert einen Vertrauenswert (1-10), eine Zusammenfassung und eine Bias-Erkennung.",
     trustScore: "Vertrauenswert", smartSummary: "Intelligente Zusammenfassung", biasDetection: "Bias-Erkennung",

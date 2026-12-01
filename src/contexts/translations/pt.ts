@@ -22,7 +22,7 @@ const pt: Record<string, string> = {
     techStackLabel: "Infraestrutura confiável",
     supportingFeatures: "Recursos Complementares",
     supportingFeaturesSub: "Além do analisador — tudo o mais, grátis.",
-    marketIntelligence: "Inteligência de Mercado", aiCuratedAnalysis: "Análise com IA, pontuações de confiança e dados ao vivo",
+    marketIntelligence: "Inteligência de Mercado", aiCuratedAnalysis: "Análise de artigos com IA e pontuações de confiança",
     analyzeLink: "Analisar Link", analyze: "Analisar", analyzing: "Analisando...",
     pasteUrl: "Cole qualquer URL de artigo financeiro. A IA fornecerá uma pontuação de confiança (1-10), resumo e detecção de viés.",
     trustScore: "Pontuação de Confiança", smartSummary: "Resumo Inteligente", biasDetection: "Detecção de Viés",

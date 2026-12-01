@@ -24,7 +24,7 @@ const en: Record<string, string> = {
     supportingFeatures: "Supporting Features",
     supportingFeaturesSub: "Beyond the analyzer — everything else you get for free.",
     // Dashboard
-    marketIntelligence: "Market Intelligence", aiCuratedAnalysis: "AI-curated analysis with trust scores and live market data",
+    marketIntelligence: "Market Intelligence", aiCuratedAnalysis: "AI article analysis with trust scores",
     analyzeLink: "Analyze Link", analyze: "Analyze", analyzing: "Analyzing...",
     pasteUrl: "Paste any financial news article URL. AI will provide a trust/bias score (1-10), summary, and bias detection.",
     trustScore: "Trust Score", smartSummary: "Smart Summary", biasDetection: "Bias Detection",

@@ -43,6 +43,13 @@
       "when": 1796059684965,
       "tag": "0005_protect_trial_entitlements_and_chat_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796163400126,
+      "tag": "0006_hide_article_submitter",
+      "breakpoints": true
     }
   ]
 }

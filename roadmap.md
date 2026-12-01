@@ -9,7 +9,8 @@
 - [x] Remove unverified commercial RSS sources from future feed display and corroboration; preserve stored records until normal retention cleanup.
 - [x] Chart cookie loading: user confirmed keeping current loading behavior.
 - [x] Close direct trial-status editing/reset bypass and verify the one-time seven-day trial with a temporary test account (four live tests passed).
-- [ ] Legal postal address: waiting for the user's full business address for notices and emails.
+- [x] Final legal/runtime check (Dec 1): news refresh, signed-in pages, legal pages, tests; hid article submitter IDs; removed broken font links and stale "live market data" claim.
+- [ ] Legal postal address: user has no business address yet; Spanish law (LSSI) needs a physical address in the legal notice before commercial launch.
 - [ ] Publish updated frontend and MCP instructions: requires publishing the reviewed changes.
 
 ## Data sourcing brief (current)
